@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Ibexa\Tests\CorePersistence\Gateway;
 
+use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Ibexa\Contracts\CorePersistence\Gateway\AbstractDoctrineDatabase;
@@ -30,6 +31,7 @@ final class DoInsertIdentifierTest extends TestCase
         $this->connection->method('getDatabasePlatform')->willReturn(
             $this->getMockBuilder(AbstractPlatform::class)->getMockForAbstractClass()
         );
+        $this->connection->method('getConfiguration')->willReturn(new Configuration());
     }
 
     public function testReadsGeneratedIdentifierFromTheConnection(): void

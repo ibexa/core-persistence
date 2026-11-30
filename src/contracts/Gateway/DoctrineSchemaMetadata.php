@@ -126,7 +126,7 @@ class DoctrineSchemaMetadata implements DoctrineSchemaMetadataInterface
     private function resolveColumnType(string $column): Type
     {
         if (isset($this->columnToTypesMap[$column])) {
-            return Type::getType($this->columnToTypesMap[$column]);
+            return $this->connection->getConfiguration()->getTypeProvider()->get($this->columnToTypesMap[$column]);
         }
 
         if (isset($this->translationMetadata) && $this->translationMetadata->hasColumn($column)) {
