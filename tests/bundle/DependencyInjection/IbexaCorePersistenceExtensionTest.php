@@ -55,9 +55,10 @@ final class IbexaCorePersistenceExtensionTest extends TestCase
             /**
              * @param array<mixed> $configs
              */
-            public function load(array $configs, ContainerBuilder $container): void
-            {
-            }
+            public function load(
+                array $configs,
+                ContainerBuilder $container
+            ): void {}
 
             public function getAlias(): string
             {
