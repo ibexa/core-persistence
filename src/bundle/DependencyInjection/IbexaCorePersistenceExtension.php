@@ -8,13 +8,15 @@ declare(strict_types=1);
 
 namespace Ibexa\Bundle\CorePersistence\DependencyInjection;
 
+use Ibexa\Contracts\CorePersistence\Doctrine\Type\UtcDateTimeImmutableType;
 use Ibexa\Contracts\CorePersistence\Gateway\GatewayInterface;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
+use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
-final class IbexaCorePersistenceExtension extends Extension
+final class IbexaCorePersistenceExtension extends Extension implements PrependExtensionInterface
 {
     public const TAG_DOCTRINE_GATEWAY = 'ibexa.core.persistence.doctrine_gateway';
 
@@ -34,5 +36,20 @@ final class IbexaCorePersistenceExtension extends Extension
 
         $container->registerForAutoconfiguration(GatewayInterface::class)
             ->addTag(self::TAG_DOCTRINE_GATEWAY);
+    }
+
+    public function prepend(ContainerBuilder $container): void
+    {
+        if (!$container->hasExtension('doctrine')) {
+            return;
+        }
+
+        $container->prependExtensionConfig('doctrine', [
+            'dbal' => [
+                'types' => [
+                    UtcDateTimeImmutableType::NAME => UtcDateTimeImmutableType::class,
+                ],
+            ],
+        ]);
     }
 }
